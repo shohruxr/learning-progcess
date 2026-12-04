@@ -9,7 +9,7 @@ const Modal = () => {
       {isOpen && (
         <div className={styles.modal}>
           <div className={styles.overlay}>
-            <h1>Modal Title</h1>
+            <h1 className={styles.heading}>Modal Title</h1>
             <p>This is a simple modal!</p>
             <button onClick={() => setIsOpen(false)}>Close Modal</button>
           </div>
