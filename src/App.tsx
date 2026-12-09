@@ -20,6 +20,7 @@ const NotFound = lazy(() => import("./navigation/NotFound"));
 const UsersList = lazy(() => import("./navigation/User"));
 
 import Loader from "./navigation/Loader";
+import UserPage from "./navigation/UserPage";
 
 
 function MainLayout() {
@@ -64,6 +65,7 @@ const router = createBrowserRouter([
       { path: "/about", element: <About /> },
       { path: "/contact", element: <Contact /> },
       { path: "/loader", element: <Loader /> },
+      { path: "/user/:id", element: <UserPage /> },
       { path: "/users", element: <UsersList /> },
       {
         path: "/products",
