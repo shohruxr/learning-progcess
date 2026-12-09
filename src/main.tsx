@@ -6,7 +6,7 @@ import "./index.css";
 // import { BgCleanUP } from "./hooks/useEffect/BgCleanUP";
 // import Modal from "./styling/Modal";
 import App from "./App.tsx";
-import { UsageOfCustom } from "./customHooks/usageOfCustom.tsx";
+// import { UsageOfCustom } from "./customHooks/usageOfCustom.tsx";
 // import { FormButton, IconButton } from "./Buttons.tsx";
 // import Props from "./Props";
 // import Child from "./DivProps.tsx";
@@ -45,6 +45,6 @@ createRoot(document.getElementById("root")!).render(
   {/* <BgCleanUP /> */}
 
 {/* <Modal /> */}
-<UsageOfCustom />
+{/* <UsageOfCustom /> */}
   </StrictMode>,
 );
