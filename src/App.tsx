@@ -7,7 +7,7 @@ import {
   Link,
   Outlet,
   createBrowserRouter,
-  RouterProvider
+  RouterProvider,
 } from "react-router-dom";
 import Home from "./navigation/Home";
 import About from "./navigation/About";
@@ -16,6 +16,8 @@ import Offers from "./navigation/Offers";
 import Bestsellers from "./navigation/Bestsellers";
 import Products from "./navigation/Products";
 import NotFound from "./navigation/NotFound";
+import UsersList from "./navigation/User";
+import Loader from "./navigation/Loader";
 
 function MainLayout() {
   return (
@@ -25,6 +27,8 @@ function MainLayout() {
         <Link to="/about">About</Link>
         <Link to="/contact">Contact</Link>
         <Link to="/products">Products</Link>
+        <Link to="/users">Users</Link>
+        <Link to="/loader">Loader</Link>
       </nav>
       <Outlet />
     </>
@@ -44,17 +48,27 @@ function SideLayout() {
   );
 }
 const router = createBrowserRouter([
-  {path: "/", element: <MainLayout />, children: [
-    {path: "/", element: <Home />},
-    {path: "/about", element: <About />},
-    {path: "/contact", element: <Contact />},
-    {path: "/products", element: <SideLayout />, children: [
-      {path: '/products', element: <Products />},
-      {path: "/products/offers", element: <Offers />},
-      {path: "/products/bestsellers", element: <Bestsellers />}
-    ]},
-    {path: "*", element: <NotFound />}
-  ]}
+  {
+    path: "/",
+    element: <MainLayout />,
+    children: [
+      { path: "/", element: <Home /> },
+      { path: "/about", element: <About /> },
+      { path: "/contact", element: <Contact /> },
+      { path: "/loader", element: <Loader /> },
+      { path: "/users", element: <UsersList /> },
+      {
+        path: "/products",
+        element: <SideLayout />,
+        children: [
+          { path: "/products", element: <Products /> },
+          { path: "/products/offers", element: <Offers /> },
+          { path: "/products/bestsellers", element: <Bestsellers /> },
+        ],
+      },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
 ]);
 
 function App() {
