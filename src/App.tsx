@@ -3,21 +3,24 @@
 // import reactLogo from './assets/react.svg'
 // import viteLogo from './assets/vite.svg'
 import "./App.css";
+import {lazy, Suspense} from "react";
 import {
   Link,
   Outlet,
   createBrowserRouter,
   RouterProvider,
 } from "react-router-dom";
-import Home from "./navigation/Home";
-import About from "./navigation/About";
-import Contact from "./navigation/Contact";
-import Offers from "./navigation/Offers";
-import Bestsellers from "./navigation/Bestsellers";
-import Products from "./navigation/Products";
-import NotFound from "./navigation/NotFound";
-import UsersList from "./navigation/User";
+const Home = lazy(() => import("./navigation/Home"));
+const About = lazy(() => import("./navigation/About"));
+const Contact = lazy(() => import("./navigation/Contact"));
+const Offers = lazy(() => import("./navigation/Offers"));
+const Bestsellers = lazy(() => import("./navigation/Bestsellers"));
+const Products = lazy(() => import("./navigation/Products"));
+const NotFound = lazy(() => import("./navigation/NotFound"));
+const UsersList = lazy(() => import("./navigation/User"));
+
 import Loader from "./navigation/Loader";
+
 
 function MainLayout() {
   return (
@@ -30,7 +33,9 @@ function MainLayout() {
         <Link to="/users">Users</Link>
         <Link to="/loader">Loader</Link>
       </nav>
-      <Outlet />
+      <Suspense fallback={<Loader />}>
+        <Outlet />
+      </Suspense>
     </>
   );
 }
@@ -42,8 +47,11 @@ function SideLayout() {
         <Link to="/products">Products</Link>
         <Link to="/products/offers">Offers</Link>
         <Link to="/products/bestsellers">Bestsellers</Link>
+
       </nav>
-      <Outlet />
+      <Suspense fallback={<Loader />}>
+        <Outlet />
+      </Suspense>
     </>
   );
 }
