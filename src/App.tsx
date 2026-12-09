@@ -15,6 +15,7 @@ import Contact from "./navigation/Contact";
 import Offers from "./navigation/Offers";
 import Bestsellers from "./navigation/Bestsellers";
 import Products from "./navigation/Products";
+import NotFound from "./navigation/NotFound";
 
 function MainLayout() {
   return (
@@ -51,7 +52,8 @@ const router = createBrowserRouter([
       {path: '/products', element: <Products />},
       {path: "/products/offers", element: <Offers />},
       {path: "/products/bestsellers", element: <Bestsellers />}
-    ]}
+    ]},
+    {path: "*", element: <NotFound />}
   ]}
 ]);
 
