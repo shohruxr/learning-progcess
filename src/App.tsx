@@ -18,9 +18,11 @@ const Bestsellers = lazy(() => import("./navigation/Bestsellers"));
 const Products = lazy(() => import("./navigation/Products"));
 const NotFound = lazy(() => import("./navigation/NotFound"));
 const UsersList = lazy(() => import("./navigation/User"));
+const Bug = lazy(() => import("./navigation/Bug"));
+const UserPage = lazy(() => import("./navigation/UserPage"));
 
 import Loader from "./navigation/Loader";
-import UserPage from "./navigation/UserPage";
+import ErrorBoundary from "./errorHandle/ErrorBoundary";
 
 
 function MainLayout() {
@@ -33,10 +35,13 @@ function MainLayout() {
         <Link to="/products">Products</Link>
         <Link to="/users">Users</Link>
         <Link to="/loader">Loader</Link>
+        <Link to="/bug">Bug</Link>
       </nav>
+      <ErrorBoundary>
       <Suspense fallback={<Loader />}>
         <Outlet />
       </Suspense>
+      </ErrorBoundary>
     </>
   );
 }
@@ -50,9 +55,11 @@ function SideLayout() {
         <Link to="/products/bestsellers">Bestsellers</Link>
 
       </nav>
+      <ErrorBoundary>
       <Suspense fallback={<Loader />}>
         <Outlet />
       </Suspense>
+      </ErrorBoundary>
     </>
   );
 }
@@ -67,6 +74,7 @@ const router = createBrowserRouter([
       { path: "/loader", element: <Loader /> },
       { path: "/user/:id", element: <UserPage /> },
       { path: "/users", element: <UsersList /> },
+      { path: "/bug", element: <Bug /> },
       {
         path: "/products",
         element: <SideLayout />,
